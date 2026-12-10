@@ -37,7 +37,7 @@ head(ventas)
 # TODO 2: tablas de frecuencia por region y por sucursal
 # ---------------------------------------------------------------------------
 dias_region <- ventas |> count(region) |> mutate(prop = n / sum(n))
-dias_suc <- ventas |> count(sucursal) |> mutate(prop = n / sum(n))
+dias_suc <- ventas |> count(sucursal, region) |> mutate(prop = n / sum(n))
 print(dias_region)
 print(dias_suc)
 # verificacion: 280 y 1
@@ -59,8 +59,10 @@ guardar(p, "barras_dias_region")
 # ---------------------------------------------------------------------------
 # TODO 4: barras de dias por sucursal (horizontales)
 # ---------------------------------------------------------------------------
-p <- ggplot(dias_suc, aes(x = n, y = reorder(sucursal, n))) +
-  geom_col(fill = AZUL) +
+# azul = Sierra, dorado = Costa
+p <- ggplot(dias_suc, aes(x = n, y = sucursal, fill = region)) +
+  geom_col() +
+  scale_fill_manual(values = c(Sierra = AZUL, Costa = ORO)) +
   labs(title = "Días de venta registrados por sucursal (28/09–22/11/2026)",
        x = "Días registrados", y = NULL) +
   scale_x_continuous(limits = c(0, 60)) +
@@ -92,8 +94,11 @@ p <- ggplot(vol_region, aes(x = reorder(region, -ventas), y = ventas, fill = reg
 guardar(p, "barras_volumen_region")
 
 # horizontales y ordenadas, la mayor arriba
-p <- ggplot(vol_suc, aes(x = ventas, y = reorder(sucursal, ventas))) +
-  geom_col(fill = ORO) +
+# azul = Sierra, dorado = Costa
+p <- ggplot(vol_suc, aes(x = ventas, y = reorder(sucursal, ventas), fill = sucursal)) +
+  geom_col(show.legend = FALSE) +
+  scale_fill_manual(values = c("Guayaquil Centro" = ORO, "Guayaquil Norte" = ORO,
+                               "Quito Norte" = AZUL, "Quito Sur" = AZUL, "Cuenca" = AZUL)) +
   labs(title = "Ventas totales por sucursal (USD, 28/09–22/11/2026)",
        x = "Ventas (USD)", y = NULL) +
   scale_x_continuous(limits = c(0, 150000), labels = label_comma()) +
@@ -121,6 +126,10 @@ p <- ggplot(vol_suc, aes(x = "", y = ventas, fill = sucursal)) +
   coord_polar("y", start = 0) +
   geom_text(aes(label = percent(prop, accuracy = 0.1)),
             position = position_stack(vjust = 0.5)) +
+  # tonos de dorado para la Costa y de azul para la Sierra
+  scale_fill_manual(values = c("Guayaquil Centro" = ORO, "Guayaquil Norte" = "#c4a24a",
+                               "Quito Norte" = "#4f7fb0", "Quito Sur" = "#7fa3c9",
+                               "Cuenca" = "#adc6e0")) +
   labs(title = "Participación en ventas por sucursal (base: USD)") +
   theme_void()
 guardar(p, "pastel_volumen_sucursal", width = 5, height = 4)

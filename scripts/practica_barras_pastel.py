@@ -77,7 +77,8 @@ def main():
     # TODO 4: barras de dias por sucursal (horizontales porque los nombres son largos)
     # ------------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(6, 3.8))
-    dias_suc.sort_values().plot(kind="barh", color=AZUL, ax=ax)
+    # todas tienen 56 dias, las ordeno por nombre; azul = Sierra, dorado = Costa
+    dias_suc.sort_index().plot(kind="barh", color=[AZUL, ORO, ORO, AZUL, AZUL], ax=ax)
     ax.set_title("Días de venta registrados por sucursal (28/09–22/11/2026)")
     ax.set_xlabel("Días registrados")
     ax.set_ylabel("")
@@ -117,7 +118,8 @@ def main():
 
     # horizontales y ordenadas, la que mas vende queda arriba
     fig, ax = plt.subplots(figsize=(6, 3.8))
-    vol_suc.plot(kind="barh", color=ORO, ax=ax)
+    # orden: Cuenca, Quito Sur, Quito Norte, Guayaquil Norte, Guayaquil Centro
+    vol_suc.plot(kind="barh", color=[AZUL, AZUL, AZUL, ORO, ORO], ax=ax)
     ax.set_title("Ventas totales por sucursal (USD, 28/09–22/11/2026)")
     ax.set_xlabel("Ventas (USD)")
     ax.set_ylabel("")
@@ -139,8 +141,11 @@ def main():
     # TODO 8: pastel de sucursal (5 categorias, base dolares)
     # ------------------------------------------------------------------
     fig, ax = plt.subplots(figsize=(5, 4))
+    # tonos de dorado para la Costa y de azul para la Sierra, igual que en las barras
+    # orden: Guayaquil Centro, Guayaquil Norte, Quito Norte, Quito Sur, Cuenca
     vol_suc.sort_values(ascending=False).plot(kind="pie", autopct="%.1f%%", startangle=90,
-                                              counterclock=False, ax=ax)
+                                              counterclock=False, ax=ax,
+                                              colors=[ORO, "#c4a24a", "#4f7fb0", "#7fa3c9", "#adc6e0"])
     ax.set_title("Participación en ventas por sucursal (base: USD)")
     ax.set_ylabel("")
     guardar(fig, "pastel_volumen_sucursal")

@@ -31,7 +31,7 @@ Las absolutas suman 280 y las relativas 1.0, así que las tablas cierran. La fre
 
 **Por región:** la barra de la Sierra (168 días) es 1.5 veces la de la Costa (112), justo la proporción 3 a 2 de sucursales. Título con lo que se muestra y el periodo, eje Y "Días registrados" y escala desde cero.
 
-**Por sucursal:** las cinco barras horizontales miden lo mismo (56 días): la cobertura es completa y pareja, no falta ningún día. Al estar empatadas, el orden por magnitud no cambia nada; las barras son horizontales para que los nombres largos se lean bien.
+**Por sucursal:** las cinco barras horizontales miden lo mismo (56 días): la cobertura es completa y pareja, no falta ningún día. Al estar empatadas, el orden por magnitud no cambia nada; las barras son horizontales para que los nombres largos se lean bien. El color indica la región (azul = Sierra, dorado = Costa) y se mantiene en todos los gráficos.
 
 ## 3. Días vs. volumen
 
@@ -56,7 +56,7 @@ Las absolutas suman 280 y las relativas 1.0, así que las tablas cierran. La fre
 <img src="figuras/pastel_dias_region.png" width="40%"> <img src="figuras/pastel_volumen_sucursal.png" width="48%">
 
 - **Pastel por región (base días):** muestra 60 % Sierra y 40 % Costa. Con 2 categorías se lee fácil, pero **no aporta nada nuevo frente a las barras**: es el mismo dato en otro formato. Solo sirve si el mensaje es "qué parte del total" es cada región.
-- **Pastel por sucursal (base dólares):** con 5 porciones cuesta comparar ángulos. Guayaquil Norte (22.7 %) y Quito Norte (21.1 %) se diferencian en 1.6 puntos y a simple vista parecen iguales; sin los porcentajes no se sabría cuál es mayor. **Usaría las barras horizontales ordenadas de la sección 4**, donde el ranking se ve de inmediato.
+- **Pastel por sucursal (base dólares):** usa tonos de dorado para la Costa y de azul para la Sierra, igual que las barras. Aun así, con 5 porciones cuesta comparar ángulos. Guayaquil Norte (22.7 %) y Quito Norte (21.1 %) se diferencian en 1.6 puntos y a simple vista parecen iguales; sin los porcentajes no se sabría cuál es mayor. **Usaría las barras horizontales ordenadas de la sección 4**, donde el ranking se ve de inmediato.
 
 ## 6. Interpretación para gerencia
 
