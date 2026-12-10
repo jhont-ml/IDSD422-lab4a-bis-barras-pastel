@@ -101,20 +101,51 @@ def main():
     guardar(fig, "barras_dias_sucursal")
 
     # ------------------------------------------------------------------
-    # TODO 5: volumen por región y por sucursal
-    #         Pista: ventas.groupby("region")["ventas"].sum()
-    #                ventas.groupby("sucursal")["ventas"].sum()
-    #         Calcula también la venta media por día (volumen / días).
+    # TODO 5: volumen (dolares) por region y por sucursal
     # ------------------------------------------------------------------
+    vol_region = ventas.groupby("region")["ventas"].sum().sort_values(ascending=False)
+    vol_sucursal = ventas.groupby("sucursal")["ventas"].sum().sort_values()
+
+    # tabla comparativa dias vs dolares
+    comparacion = pd.DataFrame({
+        "dias": freq_region["absoluta"],
+        "pct_dias": freq_region["relativa"] * 100,
+        "ventas_usd": vol_region,
+        "pct_volumen": vol_region / vol_region.sum() * 100,
+    })
+    comparacion["venta_media_dia"] = comparacion["ventas_usd"] / comparacion["dias"]
+
+    # separador de miles para los ejes en dolares
+    miles = FuncFormatter(lambda x, pos: f"{x:,.0f}")
 
     # ------------------------------------------------------------------
     # TODO 6: barras de volumen
-    #         - por región: barras verticales, eje Y "Ventas (USD)",
-    #           escala desde cero y separador de miles.
-    #         - por sucursal: barras horizontales y ordenadas por magnitud,
-    #           eje X "Ventas (USD)".
-    #         - guardar "barras_volumen_region" y "barras_volumen_sucursal".
     # ------------------------------------------------------------------
+    # por region, ordenadas de mayor a menor
+    fig, ax = plt.subplots(figsize=(6, 4))
+    vol_region.plot(kind="bar", ax=ax, color=[COLOR[r] for r in vol_region.index])
+    ax.set_title("Ventas totales por región (USD, 28/09–22/11/2026)")
+    ax.set_xlabel("Región")
+    ax.set_ylabel("Ventas (USD)")
+    ax.set_ylim(0, 300000)
+    ax.yaxis.set_major_formatter(miles)
+    ax.tick_params(axis="x", rotation=0)
+    for i, v in enumerate(vol_region):
+        ax.text(i, v + 5000, f"{v:,.0f}", ha="center")
+    guardar(fig, "barras_volumen_region")
+
+    # por sucursal: horizontales y ordenadas (la mayor arriba)
+    fig, ax = plt.subplots(figsize=(7, 4))
+    vol_sucursal.plot(kind="barh", ax=ax,
+                      color=[COLOR[region_de[s]] for s in vol_sucursal.index])
+    ax.set_title("Ventas totales por sucursal (USD, 28/09–22/11/2026)")
+    ax.set_xlabel("Ventas (USD)")
+    ax.set_ylabel("")
+    ax.set_xlim(0, 150000)
+    ax.xaxis.set_major_formatter(miles)
+    for i, v in enumerate(vol_sucursal):
+        ax.text(v + 1500, i, f"{v:,.0f}", va="center")
+    guardar(fig, "barras_volumen_sucursal")
 
     # ------------------------------------------------------------------
     # TODO 7: pastel de región (2 categorías)
