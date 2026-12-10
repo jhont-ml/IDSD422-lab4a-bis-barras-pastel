@@ -49,7 +49,7 @@ Las absolutas suman 280 y las relativas 1.0, así que las tablas cierran. La fre
 
 **Por región (base dólares):** la Sierra vende USD 266,792 y la Costa USD 247,784; la diferencia es de solo USD 19,008, mucho más pequeña que la de días. Eje "Ventas (USD)" con separador de miles y escala desde cero, para no exagerar la diferencia.
 
-**Por sucursal (base dólares):** ordenadas de mayor a menor para leer el ranking: Guayaquil Centro (USD 130,917) y Guayaquil Norte (116,867) encabezan, seguidas de Quito Norte (108,537), Quito Sur (85,784) y Cuenca (72,471). Las dos sucursales de la Costa son las que más venden; Cuenca vende casi la mitad que Guayaquil Centro. El color por región (azul Sierra, dorado Costa) es el mismo en todos los gráficos.
+**Por sucursal (base dólares):** ordenadas de mayor a menor para leer el ranking: Guayaquil Centro (USD 130,917) y Guayaquil Norte (116,867) encabezan, seguidas de Quito Norte (108,537), Quito Sur (85,784) y Cuenca (72,471). Las dos sucursales de la Costa son las que más venden; Cuenca vende casi la mitad que Guayaquil Centro. Eje «Ventas (USD)» con separador de miles y escala desde cero.
 
 ## 5. Pasteles
 
