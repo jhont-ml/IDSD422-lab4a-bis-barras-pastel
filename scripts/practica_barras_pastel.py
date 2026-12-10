@@ -69,19 +69,36 @@ def main():
     print("Suma sucursal:", freq_sucursal["absoluta"].sum(), round(freq_sucursal["relativa"].sum(), 3))
 
     # ------------------------------------------------------------------
-    # TODO 3: barras de días por región
-    #         - `plot(kind="bar")`
-    #         - título, xlabel "Región", ylabel "Días registrados"
-    #         - escala desde cero (set_ylim(0, 200))
-    #         - guardar con guardar(fig, "barras_dias_region")
+    # TODO 3: barras de dias por region
     # ------------------------------------------------------------------
+    fig, ax = plt.subplots(figsize=(6, 4))
+    freq_region["absoluta"].plot(kind="bar", ax=ax,
+                                 color=[COLOR[r] for r in freq_region.index])
+    ax.set_title("Días de venta registrados por región (28/09–22/11/2026)")
+    ax.set_xlabel("Región")
+    ax.set_ylabel("Días registrados")
+    ax.set_ylim(0, 200)  # escala desde cero
+    ax.tick_params(axis="x", rotation=0)
+    # pongo el valor encima de cada barra
+    for i, v in enumerate(freq_region["absoluta"]):
+        ax.text(i, v + 4, str(v), ha="center")
+    guardar(fig, "barras_dias_region")
 
     # ------------------------------------------------------------------
-    # TODO 4: barras de días por sucursal
-    #         - horizontales: `plot(kind="barh")`
-    #         - xlabel "Días registrados", xlim 0–60
-    #         - guardar con guardar(fig, "barras_dias_sucursal")
+    # TODO 4: barras de dias por sucursal (horizontales)
     # ------------------------------------------------------------------
+    # todas tienen 56 dias, asi que el orden queda empatado
+    dias_suc = freq_sucursal["absoluta"].sort_values()
+    fig, ax = plt.subplots(figsize=(7, 4))
+    dias_suc.plot(kind="barh", ax=ax,
+                  color=[COLOR[region_de[s]] for s in dias_suc.index])
+    ax.set_title("Días de venta registrados por sucursal (28/09–22/11/2026)")
+    ax.set_xlabel("Días registrados")
+    ax.set_ylabel("")
+    ax.set_xlim(0, 60)
+    for i, v in enumerate(dias_suc):
+        ax.text(v + 0.5, i, str(v), va="center")
+    guardar(fig, "barras_dias_sucursal")
 
     # ------------------------------------------------------------------
     # TODO 5: volumen por región y por sucursal
