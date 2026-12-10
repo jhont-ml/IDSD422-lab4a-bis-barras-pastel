@@ -148,24 +148,49 @@ def main():
     guardar(fig, "barras_volumen_sucursal")
 
     # ------------------------------------------------------------------
-    # TODO 7: pastel de región (2 categorías)
-    #         - `plot(kind="pie", autopct="%.1f%%", startangle=90)`
-    #         - sin ylabel; título "Proporción de días por región"
-    #         - guardar "pastel_dias_region"
-    #         - En el informe: ¿aporta algo frente a las barras?
+    # TODO 7: pastel de region (2 categorias, base dias)
     # ------------------------------------------------------------------
+    fig, ax = plt.subplots(figsize=(5, 5))
+    freq_region["absoluta"].plot(kind="pie", ax=ax, autopct="%.1f%%", startangle=90,
+                                 colors=[COLOR[r] for r in freq_region.index],
+                                 textprops={"color": "white", "fontsize": 12},
+                                 wedgeprops={"edgecolor": "white"})
+    ax.set_ylabel("")
+    ax.set_title("Proporción de días por región (base: 280 días)")
+    ax.legend(freq_region.index, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.08))
+    guardar(fig, "pastel_dias_region")
 
     # ------------------------------------------------------------------
-    # TODO 8: pastel de sucursal (5 categorías)
-    #         - mismo esquema, con la participación por volumen
-    #         - guardar "pastel_volumen_sucursal"
-    #         - En el informe: ¿se distingue la porción mayor de la segunda?
+    # TODO 8: pastel de sucursal (5 categorias, base dolares)
     # ------------------------------------------------------------------
+    # tonos de azul para Sierra y de dorado para Costa (mismos colores base)
+    tonos = {"Quito Norte": AZUL, "Quito Sur": "#4f7fb0", "Cuenca": "#6f98c2",
+             "Guayaquil Centro": ORO, "Guayaquil Norte": "#c4a24a"}
+    vol_pastel = vol_sucursal.sort_values(ascending=False)
+    fig, ax = plt.subplots(figsize=(6, 6))
+    # uso ax.pie directo para poder cambiar el color del texto de los %
+    _, _, porcentajes = ax.pie(vol_pastel, labels=vol_pastel.index, autopct="%.1f%%",
+                               startangle=90, counterclock=False,
+                               colors=[tonos[s] for s in vol_pastel.index],
+                               wedgeprops={"edgecolor": "white"})
+    for t in porcentajes:
+        t.set_color("white")
+        t.set_fontweight("bold")
+    ax.set_title("Participación en ventas por sucursal (base: USD 514,576)")
+    guardar(fig, "pastel_volumen_sucursal")
 
     # ------------------------------------------------------------------
-    # TODO 9: imprime las tablas de referencia y confirma los 6 gráficos
-    #         Pista: print(pd.DataFrame({...})) y un print final.
+    # TODO 9: tablas de referencia
     # ------------------------------------------------------------------
+    print("\nComparacion dias vs dolares por region")
+    print(comparacion.round(1))
+    print("\nVentas por sucursal (USD)")
+    print(pd.DataFrame({
+        "ventas_usd": vol_pastel,
+        "pct_volumen": (vol_pastel / vol_pastel.sum() * 100).round(1),
+        "venta_media_dia": (vol_pastel / 56).round(1),
+    }))
+    print("\nGraficos generados:", len(list(SALIDA.glob("*.png"))))
 
     print(f"Listo: revisa los gráficos en {SALIDA}/")
 
