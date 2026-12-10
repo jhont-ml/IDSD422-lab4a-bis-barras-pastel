@@ -36,15 +36,37 @@ def guardar(fig, nombre):
 
 def main():
     # ------------------------------------------------------------------
-    # TODO 1: carga data/ventas_diarias.csv en `ventas`
-    #         Pista: pd.read_csv("data/ventas_diarias.csv")
+    # TODO 1: carga de datos
     # ------------------------------------------------------------------
+    ventas = pd.read_csv("data/ventas_diarias.csv")
+    print(ventas.shape)  # (280, 5)
+    print(ventas.head())
+    # cada sucursal debe tener 56 dias
+    print(ventas.groupby("sucursal")["fecha"].count())
+
+    # color por region, asi todos los graficos usan los mismos colores
+    COLOR = {"Sierra": AZUL, "Costa": ORO}
+    region_de = ventas.groupby("sucursal")["region"].first()
 
     # ------------------------------------------------------------------
-    # TODO 2: tablas de frecuencia (absoluta y relativa) por región y sucursal
-    #         Pista: value_counts() y value_counts(normalize=True)
-    #         Verifica que las absolutas suman 280 y las relativas 1.0.
+    # TODO 2: tablas de frecuencia por region y por sucursal
     # ------------------------------------------------------------------
+    freq_region = pd.DataFrame({
+        "absoluta": ventas["region"].value_counts(),
+        "relativa": ventas["region"].value_counts(normalize=True),
+    })
+    freq_sucursal = pd.DataFrame({
+        "absoluta": ventas["sucursal"].value_counts(),
+        "relativa": ventas["sucursal"].value_counts(normalize=True),
+    })
+    print("\nFrecuencia de dias por region")
+    print(freq_region.round(3))
+    print("\nFrecuencia de dias por sucursal")
+    print(freq_sucursal.round(3))
+
+    # verificacion: tienen que cerrar en 280 y 1.0
+    print("Suma region:", freq_region["absoluta"].sum(), round(freq_region["relativa"].sum(), 3))
+    print("Suma sucursal:", freq_sucursal["absoluta"].sum(), round(freq_sucursal["relativa"].sum(), 3))
 
     # ------------------------------------------------------------------
     # TODO 3: barras de días por región
